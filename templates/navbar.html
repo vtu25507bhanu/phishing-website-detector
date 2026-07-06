@@ -1,0 +1,15 @@
+<nav class="navbar">
+  <div class="logo"><i class="fa-solid fa-shield-halved"></i> PhishGuard</div>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    {% if current_user %}
+      <a href="/history"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+      <span style="color:#b8b8d1;">Hi, {{ current_user['username'] }}</span>
+      <a href="/logout">Logout</a>
+    {% else %}
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    {% endif %}
+  </div>
+</nav>

@@ -1,0 +1,28 @@
+cat > templates/about.html << 'EOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About | PhishGuard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<div class="bg-animated"></div>
+{% include 'navbar.html' %}
+
+<main class="hero">
+  <div class="card">
+    <h1>About This Project</h1>
+    <p class="subtitle">
+      PhishGuard uses a Random Forest classifier trained on lexical URL features
+      (length, IP usage, special characters, subdomain count, HTTPS usage, and more)
+      to estimate whether a URL is likely to be a phishing attempt.
+    </p>
+    <p class="subtitle">Built with Flask, scikit-learn, SQLite, and vanilla JS.</p>
+    <a href="/" class="scan-again">Back to Home</a>
+  </div>
+</main>
+</body>
+</html>
+EOF

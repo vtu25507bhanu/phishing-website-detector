@@ -1,0 +1,40 @@
+cat > templates/login.html << 'EOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | PhishGuard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<div class="bg-animated"></div>
+{% include 'navbar.html' %}
+
+<main class="hero">
+  <div class="card">
+    <h1>Welcome <span>Back</span></h1>
+    <p class="subtitle">Log in to scan URLs and view your history.</p>
+
+    {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+
+    <form action="/login" method="POST" class="url-form">
+      <div class="input-wrap">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" name="username" placeholder="Username" required>
+      </div>
+      <div class="input-wrap">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" name="password" placeholder="Password" required>
+      </div>
+      <button type="submit"><span class="btn-text">Login</span></button>
+    </form>
+
+    <p class="subtitle" style="margin-top:20px;">
+      Don't have an account? <a href="/register" style="color:#7c5cff;">Register</a>
+    </p>
+  </div>
+</main>
+</body>
+</html>
+EOF

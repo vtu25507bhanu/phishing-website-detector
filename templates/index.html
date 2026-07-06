@@ -1,0 +1,52 @@
+cat > templates/index.html << 'EOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Phishing Website Detector</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<div class="bg-animated"></div>
+{% include 'navbar.html' %}
+
+<main class="hero">
+  <div class="card">
+    <h1>Detect Phishing Websites <span>Instantly</span></h1>
+    <p class="subtitle">Paste a URL below and our ML model will analyze it in real-time.</p>
+
+    {% if error %}
+      <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    {% if current_user %}
+    <form action="/predict" method="POST" class="url-form" id="urlForm">
+      <div class="input-wrap">
+        <i class="fa-solid fa-link"></i>
+        <input type="text" name="url" placeholder="e.g. http://example.com" required>
+      </div>
+      <button type="submit" id="scanBtn">
+        <span class="btn-text">Scan URL</span>
+        <span class="spinner" style="display:none;"></span>
+      </button>
+    </form>
+    {% else %}
+    <div class="alert" style="background:rgba(124,92,255,0.15); border-color:#7c5cff; color:#c9bfff;">
+      Please <a href="/login" style="color:#fff; text-decoration:underline;">login</a>
+      or <a href="/register" style="color:#fff; text-decoration:underline;">register</a> to scan URLs.
+    </div>
+    {% endif %}
+
+    <div class="features">
+      <div class="feature-item"><i class="fa-solid fa-bolt"></i> Real-time scan</div>
+      <div class="feature-item"><i class="fa-solid fa-brain"></i> ML powered</div>
+      <div class="feature-item"><i class="fa-solid fa-lock"></i> Privacy safe</div>
+    </div>
+  </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
+EOF

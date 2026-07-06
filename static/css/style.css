@@ -1,0 +1,145 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif; }
+
+body {
+  background: #0f0f23;
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.bg-animated {
+  position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(-45deg, #0f0f23, #1a1a3d, #0f2027, #1a1a3d);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.navbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 50px;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.03);
+}
+.logo { font-size: 1.4rem; font-weight: 700; color: #7c5cff; }
+.nav-links a {
+  color: #fff; text-decoration: none; margin-left: 25px; font-weight: 500;
+  transition: color .3s;
+}
+.nav-links a:hover { color: #7c5cff; }
+
+.hero {
+  display: flex; justify-content: center; align-items: center;
+  min-height: 85vh; padding: 30px;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 50px;
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  animation: fadeUp .6s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 { font-size: 2rem; margin-bottom: 15px; }
+h1 span { color: #7c5cff; }
+.subtitle { color: #b8b8d1; margin-bottom: 30px; line-height: 1.6; }
+
+.input-wrap {
+  display: flex; align-items: center;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+.input-wrap i { color: #7c5cff; margin-right: 12px; }
+.input-wrap input {
+  background: transparent; border: none; outline: none;
+  color: #fff; width: 100%; font-size: 1rem;
+}
+
+button {
+  width: 100%; padding: 15px;
+  background: linear-gradient(135deg, #7c5cff, #5c3cff);
+  border: none; border-radius: 12px;
+  color: #fff; font-size: 1rem; font-weight: 600;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(124,92,255,0.4); }
+
+.spinner {
+  width: 18px; height: 18px;
+  border: 3px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.features {
+  display: flex; justify-content: space-between;
+  margin-top: 30px; gap: 10px;
+}
+.feature-item {
+  flex: 1; font-size: 0.85rem; color: #b8b8d1;
+}
+.feature-item i { display: block; font-size: 1.3rem; color: #7c5cff; margin-bottom: 6px; }
+
+.alert {
+  background: rgba(255,80,80,0.15);
+  border: 1px solid #ff5050;
+  color: #ff9090;
+  padding: 10px; border-radius: 8px; margin-bottom: 20px;
+}
+
+/* Result page */
+.result-card.safe { border-color: #2ecc71; }
+.result-card.danger { border-color: #ff5050; }
+.result-icon { font-size: 3rem; margin-bottom: 10px; }
+.result-card.safe .result-icon { color: #2ecc71; }
+.result-card.danger .result-icon { color: #ff5050; }
+.scanned-url { color: #b8b8d1; word-break: break-all; margin-bottom: 25px; }
+
+.confidence-bar {
+  background: rgba(255,255,255,0.1);
+  height: 10px; border-radius: 10px; overflow: hidden; margin-bottom: 8px;
+}
+.confidence-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7c5cff, #5c3cff);
+  transition: width 1s ease;
+}
+.confidence-text { color: #b8b8d1; margin-bottom: 20px; font-size: .9rem; }
+.advice { color: #d0d0e8; margin-bottom: 25px; line-height: 1.6; }
+
+.scan-again {
+  display: inline-block;
+  padding: 12px 30px;
+  background: linear-gradient(135deg, #7c5cff, #5c3cff);
+  border-radius: 10px;
+  color: #fff; text-decoration: none; font-weight: 600;
+  transition: transform .2s;
+}
+.scan-again:hover { transform: translateY(-2px); }
+
+@media (max-width: 600px) {
+  .navbar { padding: 15px 20px; }
+  .card { padding: 30px 25px; }
+}

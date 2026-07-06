@@ -1,0 +1,51 @@
+cat > templates/result.html << 'EOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scan Result</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<div class="bg-animated"></div>
+{% include 'navbar.html' %}
+
+<main class="hero">
+  <div class="card result-card {{ 'danger' if result.is_phishing else 'safe' }}">
+    <div class="result-icon">
+      {% if result.is_phishing %}
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      {% else %}
+        <i class="fa-solid fa-circle-check"></i>
+      {% endif %}
+    </div>
+    <h2>{{ result.label }}</h2>
+    <p class="scanned-url">{{ result.url }}</p>
+
+    <div class="confidence-bar">
+      <div class="confidence-fill" style="width: {{ result.confidence }}%;"></div>
+    </div>
+    <p class="confidence-text">Confidence: {{ result.confidence }}%</p>
+
+    {% if result.typosquat.is_typosquat %}
+    <div class="alert" style="background:rgba(255,165,0,0.15); border-color:orange; color:#ffcc80; text-align:left;">
+      <i class="fa-solid fa-clone"></i>
+      <strong>Typosquatting Alert:</strong> This domain closely resembles
+      <strong>{{ result.typosquat.matched_brand }}</strong>
+      (edit distance: {{ result.typosquat.distance }}). It may be impersonating that brand.
+    </div>
+    {% endif %}
+
+    {% if result.is_phishing %}
+      <p class="advice">⚠️ This site shows patterns common in phishing links. Avoid entering personal or financial info.</p>
+    {% else %}
+      <p class="advice">✅ No strong phishing indicators detected. Still, stay cautious online.</p>
+    {% endif %}
+
+    <a href="/" class="scan-again">Scan Another URL</a>
+  </div>
+</main>
+</body>
+</html>
+EOF
